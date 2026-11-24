@@ -1,0 +1,16 @@
+# Credenciais e dados (nunca versionar)
+kaggle.json
+data/
+
+# Arquivos derivados, cópias e material de terceiros
+*.zip
+/*.pdf
+/*.ipynb
+overleaf_paper/
+/paper/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

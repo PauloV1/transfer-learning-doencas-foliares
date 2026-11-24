@@ -1,0 +1,23 @@
+{
+  "hamming_threshold": 6,
+  "seed": 0,
+  "pv_images_core": 36866,
+  "pv_groups": 33805,
+  "pv_split_counts": {
+    "train": 26359,
+    "val": 5253,
+    "test": 5254
+  },
+  "plantdoc": {
+    "core_images": 2576,
+    "removed_dup_of_plantvillage": 1,
+    "removed_internal_dups": 40,
+    "final_images": 2535
+  },
+  "plantwild": {
+    "core_images": 6567,
+    "removed_dup_of_plantvillage": 39,
+    "removed_internal_dups": 105,
+    "final_images": 6423
+  }
+}

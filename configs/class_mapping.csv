@@ -1,0 +1,35 @@
+uid,name,core,plantvillage,plantdoc,plantwild,match,notes
+0,apple_scab,1,Apple___Apple_scab,Apple Scab Leaf,apple scab,exact,
+1,apple_rust,1,Apple___Cedar_apple_rust,Apple rust leaf,apple rust,exact,Cedar apple rust
+2,apple_healthy,1,Apple___healthy,Apple leaf,apple leaf,exact,
+3,blueberry_healthy,1,Blueberry___healthy,Blueberry leaf,blueberry leaf,exact,
+4,cherry_healthy,1,Cherry_(including_sour)___healthy,Cherry leaf,cherry leaf,exact,
+5,corn_gray_leaf_spot,1,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn Gray leaf spot,corn gray leaf spot,exact,
+6,corn_common_rust,1,Corn_(maize)___Common_rust_,Corn rust leaf,corn rust,exact,
+7,corn_northern_leaf_blight,1,Corn_(maize)___Northern_Leaf_Blight,Corn leaf blight,corn northern leaf blight,VERIFY,PlantDoc 'Corn leaf blight' assumed = northern leaf blight; confirm by visual inspection of samples
+8,grape_black_rot,1,Grape___Black_rot,grape leaf black rot,grape black rot,exact,
+9,grape_healthy,1,Grape___healthy,grape leaf,grape leaf,exact,
+10,peach_healthy,1,Peach___healthy,Peach leaf,peach leaf,exact,
+11,bell_pepper_bacterial_spot,1,"Pepper,_bell___Bacterial_spot",Bell_pepper leaf spot,bell pepper leaf spot,approximate,PlantDoc/PlantWild use generic 'leaf spot'; PlantVillage is specifically bacterial spot
+12,bell_pepper_healthy,1,"Pepper,_bell___healthy",Bell_pepper leaf,bell pepper leaf,exact,
+13,potato_early_blight,1,Potato___Early_blight,Potato leaf early blight,potato early blight,exact,
+14,potato_late_blight,1,Potato___Late_blight,Potato leaf late blight,potato late blight,exact,
+15,raspberry_healthy,1,Raspberry___healthy,Raspberry leaf,raspberry leaf,exact,
+16,soybean_healthy,1,Soybean___healthy,Soyabean leaf,soybean leaf,exact,
+17,squash_powdery_mildew,1,Squash___Powdery_mildew,Squash Powdery mildew leaf,squash powdery mildew,exact,
+18,strawberry_healthy,1,Strawberry___healthy,Strawberry leaf,strawberry leaf,exact,
+19,tomato_bacterial_spot,1,Tomato___Bacterial_spot,Tomato leaf bacterial spot,tomato bacterial leaf spot,exact,
+20,tomato_early_blight,1,Tomato___Early_blight,Tomato Early blight leaf,tomato early blight,exact,
+21,tomato_late_blight,1,Tomato___Late_blight,Tomato leaf late blight,tomato late blight,exact,
+22,tomato_leaf_mold,1,Tomato___Leaf_Mold,Tomato mold leaf,tomato leaf mold,exact,
+23,tomato_septoria_leaf_spot,1,Tomato___Septoria_leaf_spot,Tomato Septoria leaf spot,tomato septoria leaf spot,exact,
+24,tomato_yellow_leaf_curl_virus,1,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato leaf yellow virus,tomato yellow leaf curl virus,exact,
+25,tomato_mosaic_virus,1,Tomato___Tomato_mosaic_virus,Tomato leaf mosaic virus,tomato mosaic virus,exact,
+26,tomato_healthy,1,Tomato___healthy,Tomato leaf,tomato leaf,exact,
+27,tomato_spider_mites,0,Tomato___Spider_mites Two-spotted_spider_mite,Tomato two spotted spider mites leaf,,exact,Only PlantVillage + PlantDoc train split (absent from PlantDoc test); not in PlantWild
+28,apple_black_rot,0,Apple___Black_rot,,apple black rot,exact,Not in PlantDoc folders
+29,cherry_powdery_mildew,0,Cherry_(including_sour)___Powdery_mildew,,cherry powdery mildew,exact,Not in PlantDoc folders
+30,corn_healthy,0,Corn_(maize)___healthy,,corn leaf,exact,Not in PlantDoc folders
+31,citrus_greening,0,Orange___Haunglongbing_(Citrus_greening),,citrus greening disease,approximate,PlantVillage = orange; PlantWild = citrus (generic)
+32,strawberry_leaf_scorch,0,Strawberry___Leaf_scorch,,strawberry leaf scorch,exact,Not in PlantDoc folders
+33,potato_healthy,0,Potato___healthy,,potato leaf,exact,Not in PlantDoc folders
