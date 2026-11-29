@@ -8,6 +8,7 @@ data/
 /*.ipynb
 overleaf_paper/
 /paper/
+/paper_novo/
 
 # Python
 __pycache__/

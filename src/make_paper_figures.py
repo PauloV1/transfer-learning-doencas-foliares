@@ -1,7 +1,8 @@
 """Figuras do artigo (PDF vetorial, 2 colunas da ACM).
 
   fig_acc.pdf  acurácia x fração de dados nos três conjuntos de teste
-  fig_err.pdf  (a) matriz de confusão no campo e (b) recall por classe
+  fig_recall.pdf  recall por classe no campo (uma coluna)
+  fig_cm_all.pdf  matrizes de confusão das três estratégias no campo
 
 Uso:
   python -m src.make_paper_figures --runs <pasta runs> --out paper \
@@ -82,59 +83,37 @@ def classes():
     return [r["name"] for r in rows]
 
 
-def fig_err(runs, lrs, out):
+def fig_recall(runs, lrs, out):
+    """Recall por classe das três estratégias no campo (uma coluna do template)."""
     names = classes()
     k = len(names)
-
-    def pooled(strat):
+    rec = {}
+    for strat in STYLE:
         t, p = [], []
         for s in range(5):
             d = np.load(Path(runs) / f"resnet18_{strat}_f1.0_s{s}_lr{lrs[strat]}_preds.npz")
             for key in ("pd", "pw"):
                 t.append(d[key + "_true"]); p.append(d[key + "_pred"])
-        return np.concatenate(t), np.concatenate(p)
-
-    rec = {}
-    for strat in STYLE:
-        t, p = pooled(strat)
+        t, p = np.concatenate(t), np.concatenate(p)
         rec[strat] = np.array([(p[t == c] == c).mean() * 100 if (t == c).any() else np.nan for c in range(k)])
-    t, p = pooled("finetune")
-    cm = np.zeros((k, k))
-    np.add.at(cm, (t, p), 1)
-    cm = cm / cm.sum(1, keepdims=True)
-
-    fig = plt.figure(figsize=(7.0, 3.55))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.08], wspace=0.55)
-    ax = fig.add_subplot(gs[0])
-    im = ax.imshow(cm, cmap="Blues", vmin=0, vmax=0.6, aspect="equal", interpolation="nearest")
-    ax.plot([-0.5, k - 0.5], [-0.5, k - 0.5], color=INK2, lw=0.5, ls=(0, (3, 3)), alpha=0.75)  # diagonal = acertos
-    ax.set_xticks(range(k)); ax.set_yticks(range(k))
-    ax.set_xticklabels(range(k), fontsize=4.6); ax.set_yticklabels(range(k), fontsize=4.6)
-    ax.tick_params(length=1.5, pad=1)
-    ax.set_xlabel("Classe prevista"); ax.set_ylabel("Classe verdadeira")
-    ax.set_title("(a) Matriz de confusão (ajuste fino, 100%)", loc="left")
-    cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
-    cb.set_label("Fração da classe verdadeira", fontsize=6); cb.ax.tick_params(labelsize=5.5, length=2)
-
-    ax2 = fig.add_subplot(gs[1])
+    fig, ax = plt.subplots(figsize=(3.33, 3.7))
     y = np.arange(k)
     for strat, st in STYLE.items():
-        ax2.scatter(rec[strat], y, s=11, color=st["color"], marker=st["marker"], label=st["label"],
-                    edgecolors="white", linewidths=0.4, zorder=3)
-    ax2.set_yticks(y)
-    ax2.set_yticklabels([f"{i}  {n.replace('_', ' ')}" for i, n in enumerate(names)], fontsize=4.8)
-    ax2.invert_yaxis()
-    ax2.set_xlim(-1, 65)
-    ax2.set_xlabel("Recall (%)")
-    ax2.set_title("(b) Recall por classe (100% dos dados)", loc="left")
-    ax2.grid(axis="y", color=GRID, lw=0.4, zorder=0); ax2.grid(axis="x", color=GRID, lw=0.4, zorder=0)
-    ax2.set_axisbelow(True)
-    ax2.tick_params(length=1.5, pad=1)
+        ax.scatter(rec[strat], y, s=9, color=st["color"], marker=st["marker"], label=st["label"],
+                   edgecolors="white", linewidths=0.35, zorder=3)
+    ax.set_yticks(y)
+    ax.set_yticklabels([f"{i}  {n.replace('_', ' ')}" for i, n in enumerate(names)], fontsize=4.6)
+    ax.invert_yaxis()
+    ax.set_xlim(-1, 65)
+    ax.set_xlabel("Recall (%)")
+    ax.grid(axis="both", color=GRID, lw=0.4, zorder=0)
+    ax.set_axisbelow(True)
+    ax.tick_params(length=1.5, pad=1, labelsize=5.5)
     for sp in ("top", "right"):
-        ax2.spines[sp].set_visible(False)
-    ax2.legend(loc="lower right", frameon=False, fontsize=5.8, handletextpad=0.2, borderaxespad=0.2)
-    fig.subplots_adjust(left=0.045, right=0.99, top=0.92, bottom=0.11)
-    return save(fig, out, "fig_err")
+        ax.spines[sp].set_visible(False)
+    ax.legend(loc="lower right", frameon=False, fontsize=5.4, handletextpad=0.2, borderaxespad=0.2)
+    fig.subplots_adjust(left=0.40, right=0.985, top=0.99, bottom=0.085)
+    return save(fig, out, "fig_recall")
 
 
 def save(fig, out, name):
@@ -163,7 +142,8 @@ def main():
     lrs = dict(kv.split("=") for kv in a.lr)
     summ = summarize(select_runs(load(a.runs), a.lr))
     print("gerado:", fig_acc(summ, a.out, a.runs, lrs))
-    print("gerado:", fig_err(a.runs, lrs, a.out))
+    print("gerado:", fig_recall(a.runs, lrs, a.out))
+    print("gerado:", fig_cm_all(a.runs, lrs, a.out))
 
 
 
@@ -290,7 +270,7 @@ def main_concept():
     setup()
     Path(a.out).mkdir(exist_ok=True)
     lrs = dict(kv.split("=") for kv in a.lr)
-    for f in (fig_arch(a.out), fig_strat(a.out), fig_cm_all(a.runs, lrs, a.out), fig_curves(a.runs, lrs, a.out), fig_pipeline(a.out)):
+    for f in (fig_arch(a.out), fig_strat(a.out), fig_curves(a.runs, lrs, a.out), fig_pipeline(a.out)):
         print("gerado:", f)
 
 
